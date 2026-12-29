@@ -29,6 +29,8 @@ dependencies {
 
     // Meteor
     implementation(libs.meteor.client)
+    //baritone
+    implementation("meteordevelopment:baritone:26.3-SNAPSHOT")
 }
 
 java {
