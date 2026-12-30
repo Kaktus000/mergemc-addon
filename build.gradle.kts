@@ -20,6 +20,7 @@ repositories {
         name = "meteor-maven-snapshots"
         url = uri("https://maven.meteordev.org/snapshots")
     }
+    mavenCentral()
 }
 
 dependencies {
@@ -31,6 +32,12 @@ dependencies {
     implementation(libs.meteor.client)
     //baritone
     implementation("meteordevelopment:baritone:26.3-SNAPSHOT")
+    //jackson
+    val jacksonVersion = "2.9.9"
+    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
+    include("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
+    include("com.fasterxml.jackson.core:jackson-core:$jacksonVersion")
+    include("com.fasterxml.jackson.core:jackson-annotations:$jacksonVersion")
 }
 
 java {
