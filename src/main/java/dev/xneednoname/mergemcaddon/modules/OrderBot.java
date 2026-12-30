@@ -29,7 +29,7 @@ public class OrderBot extends Module {
     private long lasttimechecked;
     private boolean closeonnext = false;
     private long lasttimepurchasecompleted;
-    private static boolean shouldrenderidalog = true;
+    private static volatile boolean shouldrenderidalog = true;
     public OrderBot() {
         super(Addon.CATEGORY, "orderbot", "Automatically Order Items with the highest Bid. Set Up an Order Chest Ordering the Item and Put Money in it for Orderbot to Function you dont need to be at the Chest.");
     }
@@ -95,7 +95,10 @@ public class OrderBot extends Module {
                 if (val > currentbid && val < maxBid.get()) {
                     if (!alwaysRenderDialog.get()) {
                         shouldrenderidalog = false;
+                    } else {
+                        shouldrenderidalog = true;
                     }
+                    LOG.info("Sending /order mine. Always render: {}, Should render: {}", alwaysRenderDialog.get(), shouldrenderidalog);
                     ChatUtils.sendPlayerMsg("/order mine");
                     currentbid = val + 1;
                 } else {
