@@ -7,7 +7,7 @@
   "authors": [
     "XNeedNoName"
   ],
-  "icon": "assets/template/icon.png",
+  "icon": "assets/icon.png",
   "environment": "client",
   "entrypoints": {
     "meteor": [
@@ -15,7 +15,7 @@
     ]
   },
   "mixins": [
-    "addon-template.mixins.json"
+    "mergemcaddon.mixins.json"
   ],
   "custom": {
     "meteor-client:color": "225,25,25",

@@ -1,11 +1,9 @@
 package dev.xneednoname.mergemcaddon.modules;
 import dev.xneednoname.mergemcaddon.Addon;
 import dev.xneednoname.mergemcaddon.util.Market;
+import meteordevelopment.meteorclient.events.game.OpenScreenEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
-import meteordevelopment.meteorclient.settings.IntSetting;
-import meteordevelopment.meteorclient.settings.ItemSetting;
-import meteordevelopment.meteorclient.settings.Setting;
-import meteordevelopment.meteorclient.settings.SettingGroup;
+import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.orbit.EventHandler;
@@ -31,6 +29,7 @@ public class OrderBot extends Module {
     private long lasttimechecked;
     private boolean closeonnext = false;
     private long lasttimepurchasecompleted;
+    private static boolean shouldrenderidalog = true;
     public OrderBot() {
         super(Addon.CATEGORY, "orderbot", "Automatically Order Items with the highest Bid. Set Up an Order Chest Ordering the Item and Put Money in it for Orderbot to Function you dont need to be at the Chest.");
     }
@@ -57,6 +56,12 @@ public class OrderBot extends Module {
         .min(10)
         .build()
     );
+    private final Setting<Boolean> alwaysRenderDialog = sgGeneral.add(new BoolSetting.Builder()
+        .name("always render dialog")
+        .description("Wether to always render the order dialog.")
+        .defaultValue(false)
+        .build()
+    );
     @Override
     public void onActivate() {
         currentbid = 0;
@@ -76,7 +81,9 @@ public class OrderBot extends Module {
         }
         return result;
     }
-
+    public static boolean shouldRenderDialog() {
+        return shouldrenderidalog;
+    }
     @EventHandler
     private void onTick(TickEvent.Pre event) {
         long unixTime = System.currentTimeMillis() / 1000L;
@@ -86,6 +93,9 @@ public class OrderBot extends Module {
                 int serverval = Market.getServerPriceOfItem(bidItem.get());
                 int val = (int) Math.max(orderval, serverval);
                 if (val > currentbid && val < maxBid.get()) {
+                    if (!alwaysRenderDialog.get()) {
+                        shouldrenderidalog = false;
+                    }
                     ChatUtils.sendPlayerMsg("/order mine");
                     currentbid = val + 1;
                 } else {
@@ -103,7 +113,10 @@ public class OrderBot extends Module {
                 dialogtitle = "";
             }
             mc.player.closeContainer();
-            if (dialogtitle.toLowerCase().contains("order chest")) closeonnext = false;
+            if (dialogtitle.toLowerCase().contains("order chest")) {
+                closeonnext = false;
+                shouldrenderidalog = true;
+            };
 
         }
         else if (mc.gui.screen() instanceof DialogScreen<?> screen && unixTime - lasttimepurchasecompleted  >= updateSeconds.get() / 2) {

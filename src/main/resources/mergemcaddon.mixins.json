@@ -2,6 +2,9 @@
   "required": true,
   "package": "dev.xneednoname.mergemcaddon.mixin",
   "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
