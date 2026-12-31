@@ -64,7 +64,7 @@ public class Market {
             pendingRequest.complete(0.0);
             return;
         }
-        Pattern pattern = Pattern.compile("Player orders pay \\$([\\d,]+(?:\\.\\d+)?)([kmb])?");
+        Pattern pattern = Pattern.compile("(?is)\\s*Player.*orders.*pay.*?\\$[^\\d]*([\\d,.]+)([kmb])?");
         Matcher m = pattern.matcher(message);
         if (m.find()) {
             double value = Double.parseDouble(m.group(1).replace(",", ""));

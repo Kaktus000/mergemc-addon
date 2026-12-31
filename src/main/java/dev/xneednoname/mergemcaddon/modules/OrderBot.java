@@ -52,7 +52,7 @@ public class OrderBot extends Module {
         .name("max bid")
         .description("Maximum amount of Money the bot will bid.")
         .defaultValue(300)
-        .max(3600)
+        .max(1000000)
         .min(10)
         .build()
     );
